@@ -1,0 +1,20 @@
+#margins{position:absolute;inset:0;pointer-events:none}
+#margins .secret{position:absolute;display:block;translate:-50% -50%;border:0;background:transparent;pointer-events:auto;touch-action:none;overflow:visible;cursor:pointer;padding:0;outline-offset:3px}
+#margins .ding{border-radius:50%;z-index:4}
+.secret i{display:block;position:absolute;opacity:0;pointer-events:none}
+.secret.tear i{width:14px;height:28px;border-radius:50%;background:linear-gradient(135deg,#fffce6,#fff);left:41%;top:20%;filter:drop-shadow(0 3px 5px #16141999);clip-path:polygon(50% 0,90% 53%,100% 87%,75% 100%,25% 100%,0 87%,7% 53%)}
+.secret.tear i+i{top:53%}
+.secret.pounce i{width:42px;height:17px;border-radius:0 0 55% 55%;background:#c7ebff;top:42%;left:7%}
+.secret.pounce i+i{left:auto;right:6%;width:47px}
+.secret.shine i{opacity:1;box-shadow:0 0 23px 12px #aadeff}
+.instant canvas,.instant span{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.instant canvas{transform-origin:0% 50%;backface-visibility:hidden}
+.instant[aria-expanded=true] canvas{filter:drop-shadow(-6px 7px 7px #0005)}
+.instant span{background:#eee6cc;box-shadow:inset 1px 2px 14px #57442855;transition:opacity .2s}
+.instant[aria-expanded=false] canvas{opacity:0}
+.instant[aria-expanded=false]:active canvas{opacity:1}
+@media(hover:hover){
+ .instant:hover canvas{opacity:1;filter:drop-shadow(3px 6px 5px #0008);translate:0 -3px}
+ .secret.pounce:hover i,.secret.tear:hover i{opacity:.55;box-shadow:0 0 24px 10px #a8daff}
+ .secret.ding:hover{box-shadow:inset 0 4px 19px #ffeda05e}
+}

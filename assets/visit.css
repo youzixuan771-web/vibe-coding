@@ -1,0 +1,85 @@
+/* The receipt, the earbud and the small charm live in the photo's coordinate space. */
+#desk :where(button:not(#mac)),#visitor button,#visitor a{cursor:pointer;touch-action:manipulation;padding:0;border:0;color:inherit;background:transparent;font:inherit;text-decoration:none}
+#desk :where(button:not(#mac)){position:absolute;pointer-events:auto;translate:-50% -50%;transition:transform .3s;outline-offset:5px}
+#desk :where(button:not(#mac)):focus-visible{outline:2px solid #fff9df}
+#desk #tea{left:84.5%;top:79.85%;width:18%;aspect-ratio:1;border-radius:50%;touch-action:none;-webkit-touch-callout:none;z-index:1}
+#stains{position:absolute;left:84.5%;top:79.85%;width:20%;aspect-ratio:1;translate:-50% -50%}
+#stains span{position:absolute;inset:19%;border:4px solid #90784a40;border-radius:51% 49%;border-left:2px solid #080a0959;border-top-color:#6d623b20;filter:blur(.75px);box-shadow:0 1px 2px #d2dba128,0 -3px 1px #0005 inset;animation:dry 17s ease both;mask-image:conic-gradient(#000,transparent,#000 24%,#000 63%,transparent 66%,#000 71%)}
+@keyframes dry{0%,100%{opacity:0}5%,45%{opacity:1}}
+#desk #stub{width:14%;height:auto;left:72.8%;top:85%;rotate:-13deg;background:repeating-linear-gradient(3deg,#13160c02 0 1px,transparent 1px 3px),linear-gradient(105deg,#dad5c8,#bfbbae 64%,#746c61);padding:1.1cqw 4.5cqw 1cqw .9cqw;box-shadow:.2cqw .28cqw .4cqw #0009;color:#39352c;line-height:1.2;font:bold 1.1cqw/1.05 "Courier New",monospace;text-align:left;white-space:nowrap}
+#stub span{font-size:.86em;font-weight:400}
+#stub i{display:block;height:1.76cqw;margin:.5cqw 0;background:repeating-linear-gradient(to right,#35352d 0 .12cqw,transparent .12cqw .27cqw,#35352d .27cqw .53cqw,transparent .53cqw .66cqw,#35352d .66cqw .74cqw,transparent .74cqw .92cqw)}
+#stub:after{content:"";position:absolute;inset:0 0 0 -2px;width:3px;background:linear-gradient(135deg,transparent 2px,#d9d5c6 2px) 0 0/4px 4px}
+#desk #tug{border-radius:50%;width:max(42px,5cqw);aspect-ratio:1;left:12.6%;top:81%;z-index:2}
+#desk #tug{left:58.3%;top:78%;width:max(32px,4.2cqw);aspect-ratio:.76}
+#diary .plush{position:absolute;inset:0;background:url(4.webp) center/100% 100%;pointer-events:none;filter:brightness(.92) saturate(.68);transform-origin:67.7% 18%;clip-path:polygon(67% 17%,73% 16%,92% 20%,100% 40%,100% 65%,77.6% 63%,76.2% 43%,74.7% 34%,70.9% 33%,68.6% 23%)}
+#diary>img{clip-path:polygon(0 0,100% 0,100% 40%,92% 20%,73% 16%,67% 17%,68.6% 23%,70.9% 33%,74.7% 34%,76.2% 43%,77.6% 63%,100% 65%,100% 100%,0% 100%)}
+#tug:before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed #fff9;opacity:0;transition:opacity .35s}
+@media(hover:hover){
+ #desk #stub:hover{transform:translateX(-9%)}
+ #tug:hover:before{opacity:1}
+}
+
+@media(max-aspect-ratio:11/10){
+ #desk #tea,#stains{left:80.3%;top:61.8%;width:28.3%}
+ #desk #stub{width:18%;top:74%;left:81%;rotate:8deg;padding:3cqw 1.2cqw 1.3cqw;font-size:2cqw;text-align:center}
+ #stub i{height:2.7cqw;margin:.85cqw 0}
+ #desk #tug{left:51%;top:74%;width:max(38px,7.6cqw)}
+}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio:11/10){
+ #desk #tug{left:50%;top:72%}#desk #stub{top:77%}
+}
+@media(max-aspect-ratio:694/1000){
+ #desk #tug{top:calc(100% - 34.3cqw)}
+}
+@media(max-aspect-ratio:59/100){#desk #tug{left:52%}}
+#hint{position:fixed;left:50%;bottom:6%;translate:-50% 10px;pointer-events:none;opacity:0;z-index:2;font:13px/1.4 system-ui;letter-spacing:.04em;padding:9px 17px;white-space:nowrap;background:#201e19dd;color:#fff6e5;border-radius:22px;transition:.4s}
+#hint.on{opacity:1;translate:-50% 0}
+#visitor{border:none;color:#fffaf0;max-width:none;max-height:none;width:100%;height:100%;padding:0;margin:0;background:transparent;position:fixed;inset:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overscroll-behavior:contain}
+#visitor[open]{display:flex;flex-direction:column;align-items:center}
+#visitor::backdrop{background:#110f0bb0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#visitor[data-kind="mist"]::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#visitor [hidden]{display:none!important}
+#visitor>section{margin:auto;text-align:center;padding:50px 0 max(20px,env(safe-area-inset-bottom));animation:lift .48s cubic-bezier(.2,.75,.26,1) both}
+@keyframes lift{from{opacity:0;transform:translateY(19px) scale(.96) rotate(-1deg)}to{opacity:1;transform:none}}
+#visitor .bar{display:flex;justify-content:center;align-items:center;gap:10px;margin:22px auto 0}
+#visitor .bar>*{border:1px solid #faf5e951;padding:10px 18px;border-radius:28px;min-height:42px;color:#faf6ec;background:#1c1b18a0;transition:background .2s}
+#visitor .bar>*:last-child{background:#f5f2df;color:#2f3029}
+#visitor .bar>*:hover{background:#eee9d6;color:#242520}
+#visitor #putBack{width:40px;height:40px;position:fixed;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));font:25px/1 system-ui;background:#17171270;border-radius:50%;color:white;z-index:5}
+#visitor #mist{padding:0;position:absolute;inset:0}
+#mist canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+#mist .bar{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));pointer-events:none}
+#mist button{pointer-events:auto}
+.fogCue{position:absolute;left:50%;top:45%;translate:-50% -50%;pointer-events:none;white-space:nowrap;text-shadow:0 2px 12px #302c23;transition:opacity .42s}
+.fogCue span{display:block;font:italic 28px/1.25 "Bradley Hand",Georgia,serif;margin:0 auto 10px}
+.marked .fogCue{opacity:0}
+.printer{width:min(80vw,47dvh,375px);margin:auto;filter:drop-shadow(1px 14px 12px #0007);overflow:hidden}
+#slip{display:block;width:100%;height:auto;animation:feed 1.02s cubic-bezier(.17,.52,.32,1) both}
+@keyframes feed{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+#desktop #secrets{position:absolute;top:calc(157px + env(safe-area-inset-top));right:2%;width:94px;text-shadow:0 1px 4px #000,0 1px 2px #000;font-weight:500;font-size:11.5px}
+#secrets img{width:68px;margin:0 auto 3px;filter:drop-shadow(0 3px 4px #0003)}
+#secrets:hover img{filter:brightness(1.12)}
+#secrets:focus span{background:#1578e9;border-radius:4px}
+@media(max-width:670px){#secrets img{width:56px}#desktop #secrets{top:calc(142px + env(safe-area-inset-top))}}
+@media(max-height:395px){#desktop #secrets{right:calc(2% + 96px);top:calc(54px + env(safe-area-inset-top))}}
+.oddFiles{padding:13px;min-height:calc(100% - 28px)}
+.typeSheet{display:grid;width:45px;height:56px;place-items:end center;margin:0 auto 7px;background:linear-gradient(-135deg,#fff 6px,#d7d5d2 7px 9px,white 10px);border:1px solid #d1d0cd;box-shadow:0 2px 3px #0002;border-radius:3px;font:600 13px/2 Menlo,monospace;color:#777}
+.printPhoto{filter:drop-shadow(0 1px 2px #0003);border:3px solid white}
+#desktop .parentFolder{padding:7px 14px;color:#186dbb;font-size:13px}
+.fileCount{border-top:1px solid #0002;text-align:center;font-size:12px;line-height:27px;color:#6d6d6d}
+.takeout{height:calc(100% - 65px);margin:0 10px;text-align:center;color:#464646}
+.takeout img{object-fit:contain;width:100%;height:100%;margin-bottom:6px}
+.scrap{white-space:pre-wrap;padding:3% 7%;font:15px/1.85 Menlo,monospace;color:#282829}
+.arch{display:grid;justify-items:center;align-content:center;height:76%;gap:7px}
+.arch p{margin:0;font-size:13px;color:#777}
+@media(prefers-reduced-motion:reduce){#desk button,#visitor *,#hint,#stains span{transition:none!important;animation:none!important}}
+#desktop #futureZip{position:absolute;top:calc(265px + env(safe-area-inset-top));right:2%;width:94px;text-shadow:0 1px 4px #000,0 1px 2px #000;font-size:12px;font-weight:500}
+#futureZip .typeSheet{text-shadow:none;color:#555}
+#futureZip:hover .typeSheet{filter:brightness(.92)}
+@media(max-height:460px){#desktop #futureZip{top:calc(56px + env(safe-area-inset-top));right:calc(2% + 96px)}}
+@media(max-height:395px){#desktop #futureZip{right:calc(2% + 192px)}}
+#desktop .file[data-open="Curry"]{width:152px;line-height:1.5;overflow-wrap:anywhere}
+#inside .curryPhoto{display:block;width:100%;height:calc(100% - 38px);object-fit:contain}
+#handle button{flex-shrink:0}
+#caption{min-width:0;overflow-wrap:anywhere}

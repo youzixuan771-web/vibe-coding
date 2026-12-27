@@ -1,0 +1,32 @@
+#turnPhone{display:none}
+@media (orientation:portrait) and (max-width:680px){
+ #turnPhone:not([hidden]){
+  position:fixed;inset:0;z-index:55;display:grid;align-content:center;justify-items:center;
+  background:rgba(22,21,19,.63);color:ivory;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  text-align:center;touch-action:manipulation;font:500 19px/1.6 "Songti SC","STSong",serif;letter-spacing:.16em;
+ }
+ #turnPhone svg{margin-bottom:18px}
+ #turnPhone .phoneIcon{transform-origin:42px 42px;animation:rotateHint 3.3s ease-in-out infinite}
+ #turnPhone small{font:14px/1.6 system-ui;letter-spacing:.03em;color:#f3eee4;margin-top:9px}
+ #turnPhone button{margin:28px 0 0;border:0;color:#f3eee4;background:none;font:14px/44px system-ui;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+ body:has(#turnPhone:not([hidden])) #wipeCue{visibility:hidden}
+}
+@keyframes rotateHint{0%,10%,100%{transform:rotate(0deg)}48%,78%{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){#turnPhone .phoneIcon{animation:none;transform:rotate(-90deg)}}
+@media (orientation:landscape) and (max-height:540px){
+ #tray{padding-left:calc(13px + env(safe-area-inset-left));padding-right:calc(46px + env(safe-area-inset-right))}
+ #computer.ready #leave{right:calc(10px + env(safe-area-inset-right))}
+ #desk #tea,#desk #stains,#matcha img{top:76%}
+ #desk #stub{top:81%}
+ #mac{width:49%;top:37.5%}
+ #diary{top:77%}
+ #desk #tug{top:75.3%}
+}
+@media (min-aspect-ratio:178/100) and (max-height:540px){
+ #mac{left:53vw}
+ #diary{left:45vw}
+ #desk #tug{left:calc(45vw + 6.85%)}
+ #desk #tea,#desk #stains,#matcha img{left:82vw;top:64%}
+ #desk #stub{left:calc(82vw - 11.7%);top:69%}
+ #music{left:calc(12% + 10vw);top:72.5%}
+}

@@ -1,0 +1,78 @@
+/* Each background has its own photo coordinates. Anchor props by their centers. */
+#home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#242322 url(1.webp) center/cover}
+#desk{position:relative;isolation:isolate;flex:none;container-type:inline-size;width:clamp(139vh,100vw,178vh);width:clamp(139dvh,100vw,178dvh);aspect-ratio:1586/992;min-height:100%}
+#desk::before,#desk::after{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;background:center / 100% 100% no-repeat}
+#desk::before{background-image:url(desk-wide.webp)}
+#home::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 46% 43%,transparent 51%,#0b0d111f 100%)}
+#desk .obj{position:absolute;display:block;translate:-50% -50%;cursor:pointer;touch-action:manipulation;
+  transition:scale .32s cubic-bezier(.2,.7,.35,1),filter .3s;
+  filter:drop-shadow(.12cqw .3cqw .25cqw #090909ac) drop-shadow(.63cqw 1.07cqw .88cqw #070606a0)}
+#desk #music{filter:drop-shadow(.12cqw .2cqw .13cqw #000b) drop-shadow(.3cqw .63cqw .5cqw #0009)}
+#desk .obj:focus-visible{outline:2px solid #fff9e1;outline-offset:3px;border-radius:9%}
+/* Keep clear PNG margins out of the neighboring tap areas. */
+#mac,#music{pointer-events:none}
+#mac>.hit,#music>.hit{position:absolute;pointer-events:auto;cursor:pointer}
+#mac>.hit{inset:17% 9% 21%;transform:rotate(-7deg);border-radius:5%}
+#music>.hit{inset:0;clip-path:polygon(19% 49%,47% 30%,76% 78%,49% 96%)}
+#mac img{transform:rotate(-24deg);filter:brightness(.89) saturate(.87)}
+#diary img{filter:brightness(.92) saturate(.68)}
+#cards img{filter:brightness(.91) saturate(.63)}
+#music img{filter:brightness(.9) saturate(.88)}
+#home.in-flight #mac{visibility:hidden}
+#mac{left:64.2497%;top:36.996%;width:52.396%}
+#cards{left:17.2762%;top:35.7863%;width:16.6456%}
+#diary{left:51.4502%;top:79.7379%;width:18.7894%}
+#music{left:22.3203%;top:73.9919%;width:22.8247%}
+@media(min-aspect-ratio:178/100){
+ #home{justify-content:flex-start}
+ #desk::before{-webkit-mask-image:linear-gradient(to left,transparent,#000 4.5%);mask-image:linear-gradient(to left,transparent,#000 4.5%)}
+}
+@media(max-aspect-ratio:124/100){
+ #cards{left:19.6%}#mac{left:61%;width:49%}#music{left:23.8%}
+}
+@media(max-aspect-ratio:11/10){
+ #desk{width:100vw;aspect-ratio:1086/1448;min-height:0;max-height:115vh;max-height:115dvh}
+ #desk::before{background-image:url(desk-tall.webp)}
+ #mac{left:64.3646%;top:27.0718%;width:63.5359%}
+#cards{left:19.337%;top:23.0663%;width:21.639%}
+#diary{left:39.1344%;top:75%;width:32.4125%}
+#music{left:35.3591%;top:49.5856%;width:32.3204%}
+}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio:11/10){
+ #mac{top:24%;width:57%}#music{width:29%;top:50%}#diary{width:29.5%;top:73%}#cards{top:24%}
+}
+/* Extend the empty wood between the tote and the journal on long phones. */
+@media(max-aspect-ratio:3/4){
+ #desk{width:min(75vh,108vw);width:min(75dvh,108vw);height:100%;max-height:none;aspect-ratio:auto}
+}
+@media(max-aspect-ratio:694/1000){
+ #desk::before,#desk::after{height:133.3333cqw;background-image:url(desk-tall.webp)}
+ #desk::before{bottom:auto;-webkit-mask-image:linear-gradient(165deg,#000 50%,transparent 55%);mask-image:linear-gradient(165deg,#000 50%,transparent 55%)}
+ #desk::after{top:auto;-webkit-mask-image:linear-gradient(170deg,transparent 50%,#000 54%);mask-image:linear-gradient(170deg,transparent 50%,#000 54%)}
+ #diary{top:calc(100% - 33.333cqw)}
+ #cards{top:30.75cqw}
+ #mac{top:29%}
+ #music{top:53%}
+}
+@media(max-aspect-ratio:59/100){
+ #music{width:36.2%;left:37.2%}
+ #cards{width:24%;left:20%;top:32.5cqw}
+ #diary{width:35%}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #desk .obj:hover{scale:1.038;z-index:2}
+ #desk #mac:hover{scale:1.018}
+ #desk .obj:active{scale:.98}
+}
+@media(prefers-reduced-motion:reduce){#desk .obj{transition:none}}
+
+/* The cup is independent of the clean plate. */
+#matcha{position:absolute;inset:0;pointer-events:none}
+
+#matcha img{position:absolute;left:84.5%;top:79.85%;width:20%;translate:-50% -50%;
+ filter:brightness(.82) saturate(.79) drop-shadow(.17cqw .25cqw .24cqw #030305b3) drop-shadow(.75cqw 1.15cqw .96cqw #030305a6)}
+@media(max-aspect-ratio:11/10){
+ 
+ #matcha img{left:80.3%;top:61.8%;width:28.3%}
+}
+@media(max-aspect-ratio:694/1000){#matcha{top:auto;height:133.3333cqw}}

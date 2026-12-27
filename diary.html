@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>手账</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4dc;background:#232222;font:16px "Helvetica Neue","PingFang SC",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}button{color:inherit;font:inherit;cursor:pointer;padding:0;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:2px solid #ffe2a6;outline-offset:4px}button:disabled{opacity:.37;cursor:default}svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}button:hover:not(:disabled){color:#ffdda1}img{pointer-events:none;-webkit-user-drag:none;display:block}
+#desk{position:fixed;inset:0;background:radial-gradient(ellipse at 45% 43%,transparent 24%,#0b0b0e36 75%,#08090b81),url(assets/1.webp) center/cover;isolation:isolate;overflow:hidden}
+.prop{position:absolute;filter:drop-shadow(5px 15px 12px #0905019c);transition:transform .8s,opacity .7s;z-index:-1}
+#music{left:-6vw;top:22%;width:min(24vw,42vh);transform:rotate(10deg)}#cards{bottom:-13%;right:-6%;width:min(32vw,54vh);transform:rotate(-8deg)}#laptop{right:-14vw;top:-24%;width:min(42vw,65vh);transform:rotate(10deg)}
+.reading .prop{opacity:0;transform:scale(.85) translateY(80px)}
+header,footer{position:absolute;z-index:5;display:flex;align-items:center;justify-content:space-between;left:0;right:0;pointer-events:none;padding:0 clamp(16px,3.6vw,70px);text-shadow:0 2px 6px #120907}header{top:env(safe-area-inset-top);height:76px;background:linear-gradient(#160b0799,transparent)}header>*,footer>*{pointer-events:auto}
+header{justify-content:flex-end;height:62px}.bar{display:flex;align-items:center;gap:5px}
+.tool{height:43px;min-width:43px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;position:relative;border-radius:6px}.tool:hover:not(:disabled){background:#fff1dc16}
+#expand{margin-left:5px}.rule{height:19px;width:1px;background:#f4d8b959;margin:0 5px}
+#coverStage{position:absolute;inset:0;display:grid;place-items:center;perspective:1600px;transition:opacity .4s,visibility .4s;z-index:2}
+#cover{width:min(69vw,78dvh,830px);aspect-ratio:555/565;position:relative;transform:translateX(5%);filter:drop-shadow(-5px 17px 11px #0f0402cb);transition:transform .55s,filter .5s;transform-origin:24% 50%;container-type:inline-size}
+#cover>img{width:100%;filter:brightness(.92) saturate(.68)}
+@media (hover:hover){#cover:hover{transform:translate(5%,-6px) rotate(2deg);filter:drop-shadow(-7px 23px 14px #0f0402c9)}}
+.reading #coverStage{opacity:0;visibility:hidden;pointer-events:none}.reading #cover{transform:translateX(-17%) rotateY(-85deg) scale(1.14)}
+#viewer{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;touch-action:none;overflow:hidden}
+.reading #viewer{opacity:1;visibility:visible}
+#book{width:1000px;height:661px;position:absolute;top:50%;left:50%;transform-origin:0 0;will-change:transform;cursor:default}
+#leather{position:absolute;inset:-40px -49px -40px -87px;background:linear-gradient(95deg,#670b1f,#a82239 10%,#740c23 47%,#570919 51%,#a61c34 95%,#831329);border-radius:42px 30px 36px 36px;box-shadow:inset 0 2px 5px #e26b719e,inset 0 -7px 8px #4c0418,-3px 6px 0 #450615,-5px 17px 19px #120502ae,-12px 29px 43px #10040299}
+#leather:before,#strap:before{content:"";position:absolute;inset:13px;border-radius:28px;border:2px dashed #f8dac5bf;filter:drop-shadow(0 1px 1px #4f0b1b)}
+#leather:after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(assets/6.webp);opacity:.25;mix-blend-mode:soft-light}
+#strap{position:absolute;top:40%;left:calc(100% - 4px);background:linear-gradient(#b32940,#8a0d23 86%,#67071b);width:130px;height:130px;border-radius:0 36px 36px 0;box-shadow:0 7px 0 #510413,0 18px 12px #16040070}
+#strap:before{inset:9px 10px 9px -8px}
+#strap:after{content:"";position:absolute;width:52px;height:52px;top:38px;right:32px;border-radius:50%;background:radial-gradient(circle at 40% 20%,#f2d39c,#a77936 59%,#6f4716 77%,#fff4cf);border:3px solid #4e280b;box-shadow:inset 0 1px 4px #ffffc6,0 4px 5px #43101c}
+#zip{position:absolute;top:8%;bottom:7%;left:33px;width:34px;border:7px solid #241b1f;background:repeating-linear-gradient(#0e0b0c 0 3px,#514649 3px 5px);box-shadow:3px 6px 8px #17030a90;transform:rotate(1deg);border-radius:10px}
+#stack{position:absolute;inset:0}
+#stack::before,#stack::after{content:"";position:absolute;top:-1px;bottom:-2px;width:49.25%;border-radius:2px;background:#39342f;box-shadow:0 2px 0 #b4a993,1px 4px #484137,1px 6px #d1c5b1,2px 7px #433a2c,1px 10px #aaa091,1px 15px 12px #190303bd}
+#stack::before{left:-2px}#stack::after{right:-2px}
+#pages,#fold,#metal,.shade{position:absolute;pointer-events:none}
+#pages,#fold{left:-8.333333%;top:-15.1260504%;width:116.666667%;height:130.252101%}
+#metal{width:15%;height:100%;left:42.5%;top:0;filter:drop-shadow(1px 2px 1.6px #0a0403a6) drop-shadow(1px 5px 4px #0e080660)}
+.shade{inset:0;background:linear-gradient(90deg,transparent 41%,#0a050420 47%,#08030240 49.1%,#17070620 50%,#07040344 50.9%,#0704031f 53%,transparent 59%)}
+#book:not(.loaded){visibility:hidden}
+#stack{cursor:pointer}#book.zoom,#book.zoom #stack{cursor:grab}#book.drag,#book.drag #stack{cursor:grabbing}
+#twist{cursor:ew-resize;touch-action:none}
+#degrees{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);background:#21150ee0;color:#fff4dc;box-shadow:0 1px 5px #16090455;padding:6px 9px;border-radius:6px;white-space:nowrap;font:13px Menlo,monospace;pointer-events:none}
+#twist svg{pointer-events:none}
+footer{bottom:env(safe-area-inset-bottom);height:62px;justify-content:center;background:linear-gradient(transparent,#100603aa)}
+#percent{min-width:53px;font:14px "SFMono-Regular",Menlo,monospace;letter-spacing:.025em}
+.peek{display:none}.reading .peek{display:flex}
+[hidden]{display:none!important}
+@media(max-width:990px){.bar{gap:1px}#laptop{top:-10%;right:-20%}#cards{bottom:2%;right:-13%}}
+@media(max-width:690px){
+header,footer{height:54px;padding:0 6px}
+#cover{width:min(88vw,76dvh)}
+#laptop{width:56vw;top:5%;right:-35%}#music{left:-20%;top:12%;width:42vw}#cards{width:55vw;right:-23%;bottom:0}
+}
+@media(max-height:530px){header,footer{height:46px}#cover{width:min(58vw,81dvh)}#music{display:none}.tool{min-width:36px}.bar{gap:0}#laptop{top:-22%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="stylesheet" href="assets/arrival.css"><script src="assets/arrival.js"></script><link rel="stylesheet" href="assets/surprises.css?v=22"></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="rot" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+</defs></svg>
+<main id="desk">
+<img id="music" class="prop" src="assets/5.webp" alt=""><img id="cards" class="prop" src="assets/3.webp" alt=""><img id="laptop" class="prop" src="assets/2.webp" alt="">
+<header><div class="bar"><button id="closeBook" class="peek tool" title="返回桌面" aria-label="返回桌面"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<button id="expand" class="tool" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
+<section id="coverStage"><button id="cover" aria-label="打开手账"><img src="assets/4.webp" alt="红色皮面手账，带着一只黄色毛绒挂件"></button></section>
+<section id="viewer" aria-label="手账阅读区">
+<div id="book"><div id="leather"><div id="zip"></div><div id="strap"></div></div><div id="stack"></div><canvas id="pages" width="2100" height="1550" role="img" aria-label="手账"></canvas><canvas id="fold" width="2100" height="1550" aria-hidden="true"></canvas><div class="shade"></div><img id="metal" src="assets/journal/hooks.webp" alt=""></div>
+</section>
+<footer class="peek">
+<div class="bar"><button id="twist" class="tool" aria-label="左右拖动旋转，点击回正" title="左右拖动旋转，点击回正"><svg viewBox="0 0 24 24"><use href="#rot"/></svg><span id="degrees" aria-hidden="true" hidden></span></button><span class="rule"></span>
+<button id="minus" class="tool" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
+<button id="percent" class="tool" aria-label="恢复原始大小" title="恢复原始大小">100%</button><button id="plus" class="tool" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
+<button id="mode" class="tool" aria-label="切换单页" title="切换单页"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM12 4v16"/></svg></button></div>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// The artwork is stored as individual faces in reading order. Odd indices
+// and the following even index are the two faces of one sheet.
+const desk=$('desk'),view=$('viewer'),book=$('book'),photo=$('pages'),fold=$('fold');
+const base=photo.getContext('2d'),ink=fold.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),clip=(v,min,max)=>Math.max(min,Math.min(v,max));
+function loadTexture(name){
+ const image=new Image();image.src='assets/journal/'+name+'.webp';return image
+}
+const imgs=Array.from({length:8},(_,i)=>loadTexture('page-'+(i+1)));
+const rail=loadTexture('spine'),hooks=$('metal');
+function ready(image){
+ const loaded=image.complete?Promise.resolve():new Promise(resolve=>{
+   image.addEventListener('load',resolve,{once:true});
+   image.addEventListener('error',resolve,{once:true});
+ });
+ return loaded.then(()=>image.decode?image.decode().catch(()=>{}):undefined);
+}
+let illustrated=false,pending=0;
+let opened=false,spread=0,side=0,single=innerWidth<690&&innerHeight>innerWidth,manual=false,turn=0,scale=1,px=0,py=0,fit=1,cx=0,cy=0,vw=0,vh=0,bw=0,bh=0;
+let moving=false,leaf=null,frame=0,gesture=null,points=new Map(),pinch=null;
+const dial=$('twist'),label=$('degrees');
+let handle=null,trackpad=null;
+const rad=Math.PI/180;
+const wrap=a=>((a+180)%360+360)%360-180;
+function showAngle(){
+ const a=Math.round(wrap(turn)*10)/10;
+ label.textContent=(Math.abs(a)===180?180:a)+'°';
+ label.hidden=false;
+}
+const at=()=>single?spread*2+side:spread,count=()=>single?8:4;
+function refresh(){
+ window.spreadUpdate?.();
+ $('mode').title=single?'切换双页':'切换单页';$('mode').setAttribute('aria-label',$('mode').title);$('mode').setAttribute('aria-pressed',single);
+ $('mode').querySelector('path').setAttribute('d',single?'M5 3h14v18H5z':'M3 4h18v16H3zM12 4v16');
+ photo.setAttribute('aria-label','手账第'+(at()+1)+(single?'页':'组跨页'));
+}
+function place(smooth=false,camera=side){
+ const ax=Math.max(0,(bw*scale-vw)/2),ay=Math.max(0,(bh*scale-vh)/2);
+ px=clip(px,-ax,ax);py=clip(py,-ay,ay);
+ const x=single?250+500*camera:500;
+ book.style.transition=smooth&&!reduced.matches?'transform .27s cubic-bezier(.2,.8,.2,1)':'none';
+ book.style.clipPath=single?'inset(-120px '+(496-696*camera)+'px -120px '+(-100+596*camera)+'px)':'none';
+ book.style.transform='translate('+ (cx-innerWidth/2+px)+'px,'+(cy-innerHeight/2+py)+'px) rotate('+turn+'deg) scale('+fit*scale+') translate('+(-x)+'px,-330.5px)';
+ book.classList.toggle('zoom',scale>1);
+ $('percent').textContent=Math.round(scale*100)+'%';$('minus').disabled=scale<=1;$('plus').disabled=scale>=4;
+}
+function layout(smooth=false){
+ const top=document.querySelector('header').getBoundingClientRect().bottom,bottom=document.querySelector('footer').getBoundingClientRect().top;
+ cx=innerWidth/2;cy=(bottom+top)/2;vw=innerWidth;vh=bottom-top;
+ measure();place(smooth);refresh();
+}
+function measure(){
+ const c=Math.abs(Math.cos(turn*rad)),s=Math.abs(Math.sin(turn*rad));
+ const paperW=single?500:1000, w=single?590:1185,h=809;
+ fit=Math.max(.05,Math.min((vw-14)/(w*c+h*s),(vh-8)/(h*c+w*s)));
+ bw=(paperW*c+661*s)*fit;bh=(paperW*s+661*c)*fit;
+}
+function reset(smooth=false){px=py=0;scale=1;place(smooth)}
+function zoom(z,x=cx,y=cy,smooth=true){
+ if(!opened||moving||leaf||!Number.isFinite(z))return;
+ const goal=clip(z,1,4),f=goal/scale;
+ px=(x-cx)*(1-f)+px*f;py=(y-cy)*(1-f)+py*f;scale=goal;
+ place(smooth)
+}
+
+// Both layers use a common origin at the spine. The six arches stay
+// in a third, independent layer on top, including at rest.
+const X0=1050,Y0=180,margin=16,topBleed=146,axis=91,halfHeight=595,sheetWidth=1000;
+function clear(g){
+ g.setTransform(1,0,0,1,X0,Y0);g.clearRect(-X0,-Y0,2100,1550);
+}
+function fixedFace(i){
+ const image=imgs[i];if(image.naturalWidth)base.drawImage(image,i%2?margin:-sheetWidth-margin,-topBleed)
+}
+function backing(leftSpread,rightSpread){
+ clear(base);
+ if(!illustrated)return;
+ if(rail.naturalWidth)base.drawImage(rail,-135,0);
+ for(let i=0;i<6;i++)for(const sign of [-1,1]){
+   base.beginPath();base.arc(sign*axis,142+i*181.2,33,0,2*Math.PI);
+   base.fillStyle='#130e0bad';base.fill();
+   base.beginPath();base.arc(sign*axis,142+i*181.2,30,0,2*Math.PI);
+   base.fillStyle='#100d0c';base.fill();
+ }
+ // Keep tabs and irregular paper edges in their physical stacking order.
+ for(let i=0;i<=leftSpread;i++)fixedFace(2*i);
+ for(let i=3;i>=rightSpread;i--)fixedFace(2*i+1);
+}
+function rest(){clear(ink);backing(spread,spread)}
+function stop(){
+ handle=null;trackpad=null;label.hidden=true;
+ cancelAnimationFrame(frame);moving=false;leaf=null;pending=0;gesture=null;points.clear();pinch=null;
+ book.classList.remove('drag');rest()
+}
+function display(i){
+ spread=single?Math.floor(i/2):i;side=single?i%2:0;rest();refresh()
+}
+function openAt(i){
+ stop();if(!manual)single=innerWidth<690&&innerHeight>innerWidth;
+ opened=true;desk.classList.add('reading');$('coverStage').inert=true;view.inert=false;
+ scale=1;turn=px=py=0;display(single?i*2:i);layout();$('closeBook').focus({preventScroll:true})
+}
+function closeDiary(){stop();opened=false;backToWood()}
+function paint(p){
+ const {front,back}=leaf;
+ clear(ink);
+ if(p<=0||p>=1){
+   const img=p<=0?front:back;
+   if(img.naturalWidth)ink.drawImage(img,p<=0?margin:-sheetWidth-margin,-topBleed);
+   return
+ }
+ // Integrate the tangent along the sheet from the holes to its leading
+ // edge. The flat endpoints match the resting position exactly.
+ const angle=Math.PI*p,lift=Math.sin(angle),co=Math.cos(angle),bend=.67*lift;
+ function node(u){
+   const d=Math.max(0,u-(axis-margin)),b=.5*bend*d/(900-axis);
+   const a=angle-.69*bend+b, length=b<.0001?d:d*Math.sin(b)/b;
+   const x=co*Math.min(axis,margin+u)+length*Math.cos(a);
+   const z=length*Math.sin(a),perspective=1+z/9300;
+   const rise=-lift*(12+5*u/sheetWidth);
+   return {x:x*perspective,y:halfHeight+rise-(halfHeight+topBleed)*perspective,k:perspective}
+ }
+ const edge=node(884).x,span=(95+Math.abs(co)*235)*lift+3,cast=edge-65*lift;
+ const shadow=ink.createLinearGradient(cast-span,0,cast+span,0);
+ shadow.addColorStop(0,'rgba(9,5,3,0)');
+ shadow.addColorStop(.52,'rgba(9,5,3,'+(.39*lift)+')');
+ shadow.addColorStop(1,'rgba(9,5,3,0)');
+ ink.fillStyle=shadow;ink.fillRect(-900,0,1800,1190);
+ // Select the visible face per strip. Subpixel overlaps close raster seams.
+ const bands=192,step=sheetWidth/bands;
+ let start=node(0);
+ for(let j=0;j<bands;j++){
+   const u=j*step,v=(j+1)*step,end=node(v),visible=end.x>=start.x;
+   const img=visible?front:back,width=Math.abs(end.x-start.x);
+   if(width>.015&&img.naturalWidth){
+     const sample=visible?u:sheetWidth-v;
+     const pad=Math.min(1.12,width*.45),extra=Math.min(sheetWidth-sample-step,pad*step/width);
+     ink.drawImage(img,sample,0,step+extra,1420,Math.min(start.x,end.x),(start.y+end.y)*.5,width+extra*width/step,1420*(start.k+end.k)*.5);
+   }
+   start=end
+ }
+ ink.globalCompositeOperation='source-atop';
+ const shade=ink.createLinearGradient(-1000,0,1000,0);
+ for(let k=0;k<=20;k++){
+   const x=(k-10)*100,distance=Math.abs(x)/(Math.abs(edge)+175);
+   const dim=lift*(.11+.29*Math.exp(-Math.abs(x)/170)+.12*Math.cos(5*distance+.9));
+   shade.addColorStop(k/20,'rgba(16,11,8,'+clip(dim,0,.56)+')')
+ }
+ ink.fillStyle=shade;ink.fillRect(-X0,-Y0,2100,1550);
+ ink.globalCompositeOperation='source-over'
+}
+function go(dir){
+ if(!opened){if(dir>0)openAt(0);return}
+ if(moving||handle||trackpad||points.size||at()+dir<0||at()+dir>=count())return;
+ if(!illustrated){pending=dir;return}
+ const to=at()+dir,next=single?Math.floor(to/2):to;
+ if(scale!==1)reset();
+ if(reduced.matches){display(to);place();return}
+ const turning=next!==spread;
+ if(turning){
+   const first=Math.min(next,spread);
+   leaf={front:imgs[2*first+1],back:imgs[2*first+2]};
+   backing(first,first+1);paint(dir>0?0:1)
+ }
+ moving=true;window.hideSecrets?.();
+ const duration=turning?850:475;
+ let started;
+ function tick(now){
+   if(!moving)return;
+   if(started===undefined)started=now;
+   const t=clip((now-started)/duration,0,1);
+   if(t>=1){
+     leaf=null;moving=false;display(to);place();return
+   }
+   const q=t*t*(3-2*t);
+   if(turning)paint(dir>0?q:1-q);
+   if(single)place(false,side+(to%2-side)*q);
+   frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+// Apply the twist and zoom around the same point so a detail stays under the fingers.
+function spin(delta,z=scale,from={x:cx,y:cy},to=from){
+ if(!opened||moving||leaf||!Number.isFinite(delta)||!Number.isFinite(z))return;
+ const previous=fit*scale, x=from.x-cx-px, y=from.y-cy-py;
+ const a=delta*rad, c=Math.cos(a), s=Math.sin(a);
+ turn+=delta;scale=z<1.00001?1:clip(z,1,4);measure();
+ const ratio=fit*scale/previous;
+ px=to.x-cx-(x*c-y*s)*ratio;
+ py=to.y-cy-(x*s+y*c)*ratio;
+ place();showAngle()
+}
+function straighten(){
+ if(moving||leaf||!opened)return;
+ spin(-wrap(turn));label.hidden=true;
+}
+function toggleMode(){if(moving||leaf||handle||points.size)return;manual=true;single=!single;side=0;px=py=0;scale=1;layout()}
+function pair(){
+ const [a,b]=points.values(),x=b.x-a.x,y=b.y-a.y;
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(x,y)),angle:Math.atan2(y,x)/rad}
+}
+function onPaper(e){
+ const x=(e.clientX-cx-px)/(fit*scale),y=(e.clientY-cy-py)/(fit*scale);
+ const c=Math.cos(turn*rad),s=Math.sin(turn*rad);
+ return Math.abs(x*c+y*s)<=(single?250:500)&&Math.abs(y*c-x*s)<=330.5;
+}
+function bearing(x,y){
+ const u=x-cx-px,v=y-cy-py;
+ return Math.hypot(u,v)<24?null:Math.atan2(v,u)/rad
+}
+dial.onpointerdown=e=>{
+ if(!opened||e.button!==0||handle||points.size||moving||trackpad)return;
+ dial.setPointerCapture(e.pointerId);
+ handle={id:e.pointerId,x:e.clientX,y:e.clientY,initial:turn,moved:false};
+ showAngle();
+};
+dial.onpointermove=e=>{
+ if(!handle||e.pointerId!==handle.id)return;
+ const dx=e.clientX-handle.x,dy=e.clientY-handle.y;
+ if(!handle.moved&&Math.hypot(dx,dy)<4)return;
+ handle.moved=true;
+ spin(handle.initial+dx*(e.shiftKey ? .1 : 1)-turn);
+};
+function release(e){
+ if(!handle||e.pointerId!==handle.id)return;
+ const tap=!handle.moved&&e.type==='pointerup';
+ handle=null;label.hidden=true;if(tap)straighten()
+}
+dial.onpointerup=dial.onpointercancel=dial.onlostpointercapture=release;
+dial.onclick=e=>{if(e.detail===0)straighten()};
+view.onpointerdown=e=>{
+ if(!opened||moving||handle||e.button!==0||points.size>=2)return;
+ view.setPointerCapture(e.pointerId);points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(points.size===2){trackpad=null;pinch={...pair(),base:scale};gesture=null;return}
+ gesture={x:e.clientX,y:e.clientY,px,py,hit:book.contains(e.target)&&onPaper(e),drag:false,rotate:scale===1||e.altKey,angle:bearing(e.clientX,e.clientY),startTurn:turn,fromCenter:bearing(e.clientX,e.clientY)===null};book.classList.add('drag')
+};
+view.onpointermove=e=>{
+ if(!points.has(e.pointerId))return;
+ points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&points.size===2){
+  const next=pair();
+  spin(wrap(next.angle-pinch.angle),pinch.base*next.d/pinch.d,pinch,next);
+  pinch={...pinch,x:next.x,y:next.y,angle:next.angle};return
+ }
+ if(!gesture)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+ if(Math.hypot(dx,dy)>6)gesture.drag=true;
+ if(!gesture.drag)return;
+ if(gesture.rotate&&gesture.hit){
+  if(gesture.fromCenter){spin(gesture.startTurn+dx*.5-turn);return}
+  const a=bearing(e.clientX,e.clientY);
+  if(a!==null&&gesture.angle!==null)spin(wrap(a-gesture.angle));
+  gesture.angle=a;return;
+ }
+ if(scale>1){px=gesture.px+dx;py=gesture.py+dy;place();return}
+ 
+};
+function up(e,cancel=false){
+ if(!points.has(e.pointerId))return;points.delete(e.pointerId);book.classList.remove('drag');
+ label.hidden=true;if(pinch){if(!points.size)pinch=null;return}
+ const g=gesture;gesture=null;if(!g)return;
+ const dx=e.clientX-g.x,dy=e.clientY-g.y;
+ if(cancel||g.drag||Math.hypot(dx,dy)>6)return;
+ if(scale>1){reset(true);return}
+ if(!g.hit||!onPaper(e))return;
+ go(g.x<cx?-1:1);
+}
+view.onpointerup=e=>up(e);view.onpointercancel=e=>up(e,true);view.onlostpointercapture=e=>up(e,true);
+view.addEventListener('wheel',e=>{e.preventDefault();zoom(scale*Math.exp(-e.deltaY*(e.deltaMode===1?.05:e.ctrlKey?.012:.003)),e.clientX,e.clientY,false)},{passive:false});
+$('cover').onclick=()=>openAt(0);$('closeBook').onclick=closeDiary;
+$('plus').onclick=()=>zoom(scale*1.35);$('minus').onclick=()=>zoom(scale/1.35);$('percent').onclick=()=>reset(true);
+$('mode').onclick=toggleMode;
+if(!document.fullscreenEnabled)$('expand').hidden=true;
+$('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await desk.requestFullscreen()}catch{$('expand').hidden=true}};
+document.onfullscreenchange=()=>{$('expand').title=document.fullscreenElement?'退出全屏':'全屏';$('expand').setAttribute('aria-label',$('expand').title)};
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  const d=e.key==='ArrowRight'?1:-1;
+  if(e.target===dial&&opened){spin(d*(e.shiftKey ? .1 : 1));label.hidden=true}
+  else go(d);
+  e.preventDefault()
+ }
+ if(!opened)return;
+ if(e.key==='Escape'){if(scale>1)reset(true);else closeDiary()}
+ if(e.key==='+'||e.key==='=')zoom(scale*1.35);
+ if(e.key==='-')zoom(scale/1.35);
+ if(e.key==='0')reset(true);
+ if(e.key.toLowerCase()==='r')straighten();
+});
+window.addEventListener('resize',()=>{if(!opened)return;stop();if(!manual){single=innerWidth<690&&innerHeight>innerWidth;if(!single)side=0}layout()});
+view.addEventListener('gesturestart',e=>{
+ e.preventDefault();if(points.size||handle||moving)return;
+ trackpad={base:scale,angle:e.rotation||0,x:e.clientX??cx,y:e.clientY??cy};
+},{passive:false});
+view.addEventListener('gesturechange',e=>{
+ e.preventDefault();if(!trackpad||points.size||handle)return;
+ const a=e.rotation||0;
+ spin(wrap(a-trackpad.angle),trackpad.base*(e.scale||1),trackpad);
+ trackpad.angle=a;
+},{passive:false});
+view.addEventListener('gestureend',()=>{trackpad=null;label.hidden=true});
+view.inert=true;
+openAt(0);
+Promise.all([...imgs,rail,hooks].map(ready)).then(()=>{
+ illustrated=true;rest();window.spreadUpdate?.();book.classList.add('loaded');
+ if(pending){const step=pending;pending=0;go(step)}
+});</script><script src="assets/surprises.js?v=22"></script></body></html>

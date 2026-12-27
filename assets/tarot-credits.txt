@@ -1,0 +1,33 @@
+Rider–Waite–Smith, 1910 • Pamela Colman Smith
+Public domain card faces, via Wikimedia Commons
+sun  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_19_The_Sun.png
+star  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_17_The_Star.png
+world  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_21_The_World.png
+cups-nine  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_Cups_09.png
+cups-ten  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_Cups_10.png
+wands-four  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_Wands_04.png
+wands-six  https://commons.wikimedia.org/wiki/File%3ARWS_Tarot_1910_-_Wands_06.png
+
+t100  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_00_The_Fool.png
+t101  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_01_The_Magician.png
+t103  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_03_The_Empress.png
+t107  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_07_The_Chariot.png
+t108  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_08_Strength.png
+t110  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_10_Wheel_of_Fortune.png
+t114  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_14_Temperance.png
+t123  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_02.png
+t124  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_03.png
+t125  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_04.png
+t126  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_05.png
+t136  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_01_(Ace).png
+t138  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_03.png
+t140  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_05.png
+t144  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_09.png
+t150  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_01_(Ace).png
+t154  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_05.png
+t155  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_06.png
+t157  https://tarotwithlavanya.com/storage/2024/09/minor_arcana_swords_8.webp
+t158  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Swords_09.png
+t164  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_01_(Ace).png
+t171  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_08.png
+t176  https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_13_(Queen).png

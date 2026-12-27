@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>你的新年第一天运势是？</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#f5e2bd;background:#232222;font:16px Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 45% 43%,transparent 24%,#0b0b0e36 75%,#08090b81),url(assets/1.webp) center/cover}
+button,a{cursor:pointer;color:inherit;font:inherit;border:0;background:none;padding:0;touch-action:manipulation;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #ffe5a7;outline-offset:4px}
+.exit{position:fixed;z-index:20;top:max(env(safe-area-inset-top),10px);right:3.4%;display:grid;place-items:center;width:44px;height:44px;filter:drop-shadow(0 1px 4px #110400)}
+main{--w:min(17vw,24vh,254px);--w:min(17vw,24dvh,254px);position:relative;height:100vh;height:100dvh;min-height:400px;overflow:hidden;isolation:isolate}
+header{position:absolute;width:100%;text-align:center;transition:.44s;z-index:2;pointer-events:none;text-shadow:0 3px 9px #100401}
+header{top:13%;transform:translateY(-32%)}
+time{font:normal 14px Georgia,serif;letter-spacing:.21em;color:#e1c292}
+h1{font-size:clamp(25px,4.3vh,48px);font-weight:400;letter-spacing:.15em;margin:.43em 0 0;padding-left:.15em}
+
+
+#fan{position:absolute;inset:0;pointer-events:none}
+.card{width:var(--w);aspect-ratio:300/516;position:absolute;top:51%;left:50%;margin:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .85s cubic-bezier(.24,.73,.2,1),opacity .45s;appearance:none;-webkit-appearance:none;pointer-events:auto;perspective:1200px;border-radius:5% / 3%;outline-offset:2px}
+.card:disabled{opacity:1}
+.inner,.face,.back{position:absolute;inset:0;border-radius:inherit;display:block}
+.inner{transform-style:preserve-3d;transition:transform .92s cubic-bezier(.33,.05,.18,1)}
+.face,.back{-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;background:#d7b986;box-shadow:0 1px #81603e,0 2px #c9aa74,1px 3px #61432b,2px 5px 7px #0b0301a8,5px 12px 16px #1004007a}
+.back{background:#ceb087 url(assets/rose.webp) center/100% 100%;transform:translateZ(.25px)}
+.back:after,.face:after{content:"";position:absolute;inset:0;background:url(assets/6.webp);mix-blend-mode:soft-light;opacity:.35;box-shadow:inset 0 0 10px #723e14aa}
+.face{transform:rotateY(180deg);background:#f0dcb5}
+.face img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.19) saturate(.9) brightness(.96)}
+#fan.deal .card,.reading .card:not(.picked){transform:translate(-50%,-50%) translateY(11vh) rotate(-8deg) scale(.85);pointer-events:none}
+.reading .card:not(.picked),.reading header{opacity:0}
+@media(hover:hover){main:not(.reading) .card:hover .inner{transform:translateY(-10%) scale(1.03);transition:.23s}}
+main:not(.reading) .card:focus-visible .inner{transform:translateY(-9%);transition:.2s}
+.card.picked{transform:translate(-50%,-50%) translate(var(--tx),var(--ty)) scale(var(--s));cursor:default;z-index:10}
+.picked .inner{transform:rotateY(180deg);transition-delay:.22s}
+#result{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(36px,7vw,120px);pointer-events:none}
+#target{width:min(32vw,39vh,390px);aspect-ratio:300/516;flex-shrink:0}
+article{width:min(40vw,410px);opacity:0;transform:translateY(12px);transition:.25s;text-shadow:0 2px 8px #160400}
+.reading article{opacity:1;transform:none;transition:.65s .8s;pointer-events:auto}
+h2{margin:22px 0 0;font-size:clamp(32px,4vw,54px);font-weight:400;letter-spacing:.1em}
+h2 small{font:14px "Songti SC",serif;margin-left:1em;letter-spacing:.15em}
+#english{font-size:17px;font-style:italic;color:#e6c694;margin:5px 0 0}
+.line{display:flex;align-items:center;gap:14px;margin:22px 0;color:#e9c083;font-size:13px}
+.line:after,.line:before{content:"";height:1px;width:46px;background:currentColor;opacity:.7}
+#message{font-size:clamp(17px,1.46vw,22px);line-height:1.9;letter-spacing:.05em;margin:0;text-wrap:pretty}
+#again{margin-top:28px;min-height:44px;display:inline-flex;align-items:center;gap:10px;letter-spacing:.1em;font-size:15px;color:#ffe2b4}
+#again:hover{color:white}#again svg{width:18px}
+@media(max-aspect-ratio:4/5){
+main{--w:19.8vw;min-height:610px}
+header{top:20%}
+#result{flex-direction:column;gap:clamp(14px,3vh,36px)}
+#target{width:clamp(158px,min(55vw,26dvh),320px)}
+article{text-align:center;width:min(86vw,400px)}
+h2{font-size:29px;margin-top:8px}#english{font-size:15px}
+.line{margin:11px auto;justify-content:center}
+#message{font-size:16px;line-height:1.75}
+#again{margin-top:10px}
+}
+@media(max-height:540px) and (min-aspect-ratio:4/5){
+main{min-height:338px;--w:23vh}header{top:9%}h1{font-size:21px;margin-top:4px}
+h2{margin-top:9px;font-size:28px}.line{margin:8px 0}#message{font-size:16px;line-height:1.6}#again{margin-top:8px}article{width:45vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main{min-height:560px;--w:115px}
+header{top:8%;transform:translateY(-50%)}
+h1{font-size:clamp(23px,3.7vh,42px);margin-top:.26em}
+
+.card{top:52%;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .68s cubic-bezier(.24,.73,.2,1),opacity .36s;transition-delay:var(--lag)}
+.reading .card{transition-delay:0s}
+#fan.deal .card{transition-delay:0s}
+.face img.reverse{transform:rotate(180deg)}
+#result{gap:clamp(28px,6vw,95px);z-index:3}
+article{width:min(48vw,485px)}
+#target{width:min(31vw,37vh,355px)}
+h2{font-size:clamp(28px,3.3vw,46px);margin:15px 0 0}
+h2 small{font-size:15px;color:#f1c686;letter-spacing:.14em;white-space:nowrap}
+#english{margin-top:5px}
+.line{margin:18px 0;letter-spacing:.14em;font-size:16px;color:#ffdf9e}
+.line:before,.line:after{width:32px}
+#message,#advice{font-size:clamp(16px,1.25vw,19px);line-height:1.8;letter-spacing:.025em;text-align:justify}
+#advice{margin:14px 0 0}
+#advice b{font-weight:normal;color:#ffdf9e;letter-spacing:.12em;margin-right:.6em}
+#again{margin-top:14px}
+@media(max-aspect-ratio:4/5), (max-width:620px){
+main{min-height:600px}
+main.reading{min-height:max(100dvh,var(--needed,0px))}
+header{top:9%}
+
+#result{flex-direction:column;gap:17px}
+#target{width:min(46vw,26vh,255px)}
+article{width:min(86vw,480px);text-align:center}
+h2{font-size:28px;margin-top:6px}
+#english{font-size:15px}
+.line{margin:11px auto;justify-content:center}
+#message,#advice{font-size:16px;line-height:1.65}
+#advice{margin-top:9px}
+#again{margin-top:7px}
+}
+@media(max-height:560px) and (min-width:621px){
+main{min-height:410px}
+header{top:8%}h1{font-size:20px}time{font-size:13px}
+article{width:53vw}#message,#advice{font-size:15px;line-height:1.5}h2{font-size:24px;margin-top:5px}.line,#advice{margin:8px 0}#again{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:620px){
+ header h1{font-size:min(6.6vw,3.7vh,32px);letter-spacing:.08em;padding-left:.08em}
+}
+</style>
+<link rel="stylesheet" href="assets/arrival.css"><script src="assets/arrival.js"></script></head><body>
+<a class="exit" href="index.html" title="返回桌面" aria-label="返回桌面"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+<main>
+<header><time datetime="2027-01-01">01 JANUARY 2027</time><h1>你的新年第一天运势是？</h1></header>
+<div id="fan" class="deal" role="group" aria-label="选择一张塔罗牌"></div>
+<div id="result" aria-hidden="true"><div id="target"></div>
+<article aria-live="polite" aria-atomic="true"><time datetime="2027-01-01">01 JANUARY 2027</time>
+<h2><span id="name"></span><small id="orientation"></small></h2>
+<p id="english"></p><div class="line" id="themes"></div><p id="message"></p><p id="advice"><b>今日建议</b><span id="action"></span></p>
+<button id="again" disabled><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>重新洗牌</button>
+</article></div>
+</main>
+<script>const cards=[["assets/t100.jpeg","愚人","The Fool","正位","启程 · 探索","愚人轻装走向崖边，身旁的小狗也在提醒他留意脚下。元旦适合给陌生的体验一次机会。先试一小步，你会更清楚自己对这件事的兴趣有多深。","给今天留一个小时，尝试一件不熟悉、随时可以停下来的事。"],["assets/t101.jpeg","魔术师","The Magician","正位","整合 · 创造","桌上的四种器物代表不同的资源，魔术师一手指天、一手指地，将意图带入现实。今天你手边的条件已经足以让一个构想初具雏形。","挑一个新年计划，用现有工具做出能给人看的第一版。"],["assets/t103.jpeg","皇后","The Empress","正位","滋养 · 丰盛","成熟的麦穗围绕着皇后，象征长期照料逐渐结出成果。今天，舒适的环境和充足的休息有助于恢复创造力。与人相处时，你也更容易感受到具体的关怀。","把最舒服的一段时间留给自己，慢慢完成一件喜欢的作品。"],["assets/t107.jpeg","战车","The Chariot","正位","意志 · 推进","战车前的两只斯芬克斯朝向不同，驾驭它们需要明确的方向。今天几件想做的事可能同时牵动你。一旦排出先后，停滞的安排就有望重新推进。","为今天选定一个终点，把与它无关的安排移到明天。"],["assets/t108.jpeg","力量","Strength","正位","勇气 · 耐心","女子俯身接近狮子，柔和的动作中仍有坚定的意志。今天即使遇到意见分歧，你也有余裕辨认情绪背后的需要，在不激化矛盾的情况下表达立场。","回应之前停一停，用一句平静的话说清自己的底线。"],["assets/t110.jpeg","命运之轮","Wheel of Fortune","正位","转机 · 时机","轮缘上的形象随转动而升降，四角的形象却相对稳定。元旦的机会可能来自安排之外，一次临时邀约或时间调整，恰好让原本错开的条件相遇。","为临时变化留一点空档，遇到机会先确认它是否符合你的方向。"],["assets/t114.jpeg","节制","Temperance","正位","调和 · 恢复","天使在两只杯子间倾注清水，一脚踏地，一脚入水。今天适合在自己的节奏和他人的期待之间找出合适的分寸。小幅调整就可能让双方都轻松许多。","把最想参加的聚会留下，也为自己预留一段安静的时间。"],["assets/star.jpeg","星星","The Star","正位","希望 · 修复","星光下，一壶水回到池中，另一壶滋养土地。星星正位指向信心的缓慢回归。一个曾让你心动的愿望，今天可能再次显得值得投入。","在新日历上为它留出第一次练习的时间，不急着规定成果。"],["assets/sun.jpeg","太阳","The Sun","正位","明朗 · 坦诚","阳光照亮了墙内的向日葵，也照亮了墙外伸展双臂的孩子。今天适合让真实的喜悦被看见。坦率地表达喜欢，容易让一段互动变得明朗。","向一个人说清楚，去年他做的哪件小事让你至今仍然开心。"],["assets/world.jpeg","世界","The World","正位","圆满 · 整合","花环围成完整的圆，中央的人物仍在起舞。世界正位对应一个阶段的完成。今天回看过去一年的经历，你可能发现，几件零散的尝试已经连成一条清晰的路。","选出三件最有代表性的成果，写下想带进新一年的共同经验。"],["assets/t123.jpeg","圣杯二","Two of Cups","正位","互惠 · 契合","两个人面对面举杯，彼此都伸出了手。今天关系里的好机会在于双向回应。一次真诚的邀请，能帮助你看清双方是否愿意为同一件事腾出时间。","提出一个具体的见面时间，也给对方留出调整安排的空间。"],["assets/t124.jpeg","圣杯三","Three of Cups","正位","友谊 · 分享","三个人举杯围成一圈，脚边堆着收获的果实。元旦的满足感容易来自朋友间的分享。有人听得懂你一路走来的辛苦，也愿意和你一起庆祝。","把一件好消息告诉曾经陪你熬过难关的朋友。"],["assets/t125.jpeg","圣杯四","Four of Cups","逆位","回暖 · 接纳","树下的人一直看着面前的三只杯子，忽略了云中递来的第四只。逆位意味着注意力开始向外转移。先前提不起兴趣的邀请，今天也许值得重新考虑。","翻一翻搁置的消息，挑一个此刻真心想参加的邀约回复。"],["assets/t126.jpeg","圣杯五","Five of Cups","逆位","释怀 · 重新连接","倒下的三只杯子身后，还有两只杯子稳稳立着。逆位提示你有余力回头看看仍然拥有的支持。即使一项计划留下遗憾，其中的经验和关系依然可以延续。","从去年的遗憾里找出一样仍值得珍惜的东西，今天为它做件小事。"],["assets/cups-nine.jpeg","圣杯九","Nine of Cups","正位","满足 · 如愿","九只圣杯在人物身后排列成弧，呈现出对个人收获的满足。今天适合兑现一个由自己做主的小愿望。衡量这份快乐的标准，是它是否真的合你心意。","把一直留给特殊日子的那件小事，安排在今天。"],["assets/cups-ten.jpeg","圣杯十","Ten of Cups","正位","归属 · 和谐","彩虹下，大人举起双手，孩子自在起舞。圣杯十强调共同生活里的安全感。元旦最让你安心的时刻，可能是一群重要的人都能自在做自己。","和亲近的人商量一件今年想一起完成的事，听听每个人的期待。"],["assets/t136.jpeg","星币首牌","Ace of Pentacles","正位","机会 · 落地","云中的手托着一枚星币，花园尽头有一条通向远山的小路。今天值得留意那些已有具体条件的机会。一个空出的名额、一件可借用的工具，都能成为起点。","确认一项计划所需的时间、费用和资源，落实最容易的一项。"],["assets/t138.jpeg","星币三","Three of Pentacles","正位","协作 · 专长","石匠站在拱门下，与手持图纸的人交流。今天适合让不同专长的人参与进来。你习以为常的细节，可能会在一次具体的讨论中显出价值。","拿出一份草稿，请熟悉这件事的人只针对一个难点给出意见。"],["assets/t140.jpeg","星币五","Five of Pentacles","逆位","援助 · 改善","雪地里的两个人走过一扇亮着灯的窗。逆位指向对可用资源的重新察觉。今天，一件独自处理颇为吃力的事，有机会因他人的经验或实际协助而变得可行。","把困难说得具体些，问问可信的人能否提供一份资料或一次示范。"],["assets/t144.jpeg","星币九","Nine of Pentacles","正位","独立 · 享受","人物独自站在成熟的葡萄园里，手上停着一只受过训练的猎鹰。长期自律让你拥有了选择的余地。今天适合依照自己的品味安排时间，享受亲手积累的成果。","留一段完全由自己支配的时间，去一个你一直想独自逛逛的地方。"],["assets/t150.jpeg","宝剑首牌","Ace of Swords","正位","清晰 · 决断","直立的剑穿过王冠，象征思路从纷杂的信息里浮现。今天适合整理一件反复犹豫的事。当你能够准确说出真正的问题，下一步往往也随之清晰。","把已知事实和个人猜测分开写，找出今天能核实的那一项。"],["assets/t154.jpeg","宝剑五","Five of Swords","逆位","和解 · 止争","一个人握着多把剑，另外两人已经转身。逆位提示你重新衡量争胜的代价。今天若双方都愿意停下辩解，一场僵持就有可能回到可以商量的状态。","先说出一件双方仍有共识的事，再讨论各自愿意作出的调整。"],["assets/t155.jpeg","宝剑六","Six of Swords","正位","过渡 · 安定","小船从起伏的水面向平静处驶去，六把剑仍随船同行。今天适合带着尚未解决的问题先换个环境。离开反复打扰你的情境，思路会更容易沉淀。","到一个安静的地方走走，等心情平稳后再回复那条费心的消息。"],["assets/t157.jpeg","宝剑八","Eight of Swords","逆位","松绑 · 自主","人物眼前蒙着布，周围的剑却没有围成封闭的圈。逆位意味着你开始辨别哪些限制来自现实，哪些来自预设。今天有机会找回一项原以为已经失去的选择。","把一句「我不能」改写成一个可以求证的问题，亲自问一次。"],["assets/t158.jpeg","宝剑九","Nine of Swords","逆位","减压 · 求助","九把剑悬在夜里醒来的人身后。逆位提示反复盘旋的忧虑有机会松动。今天把担心说出口，或许能让你分清眼下需要处理的事和仍未发生的假设。","选一件最牵挂的事告诉信任的人，说清楚你希望得到倾听还是建议。"],["assets/t164.jpeg","权杖首牌","Ace of Wands","正位","灵感 · 启动","云中的手握着一根刚刚发芽的权杖。今天的行动力来自一个鲜活的念头，尤其适合开始创作或尝试新活动。热情最盛的时候，先让它留下一个可见的开端。","用十五分钟录下一段旋律、画一张草图，或写下故事的开头。"],["assets/wands-four.jpeg","权杖四","Four of Wands","正位","庆祝 · 归属","四根权杖撑起花环，远处的人举花相迎。今天适合为已经完成的一小段路举行庆祝。和参与其中的人重聚，也会让你更清楚自己属于哪里。","和一起做成过一件事的人拍张合照，把这段共同经历留在新年第一天。"],["assets/wands-six.jpeg","权杖六","Six of Wands","正位","认可 · 支持","骑手戴着桂冠，身旁有人举杖同行。今天适合公开展示一项已有成果的尝试。你有机会从他人的反馈里，认出自己过去低估的一项能力。","分享最满意的一件作品，也说说谁曾在关键时刻帮过你。"],["assets/t171.jpeg","权杖八","Eight of Wands","正位","消息 · 推进","八根权杖沿着同一方向飞行，途中没有阻隔。今天一旦收到关键回复，几项相互依赖的安排就可能接连敲定。简明的沟通能让这股势头延续。","把时间、地点和需要确认的事项放进同一条消息里。"],["assets/t176.jpeg","权杖皇后","Queen of Wands","正位","自信 · 感召","皇后一手持杖，一手握着向日葵，黑猫安坐在脚边。今天你越自在地表达自己的偏好，越容易吸引志趣相投的人。你也有能力让初来的人感到受欢迎。","主动发起一场自己感兴趣的小聚会，给还不熟悉的人留一个位置。"]];
+const $=id=>document.getElementById(id),main=document.querySelector('main'),fan=$('fan'),target=$('target'),result=$('result'),again=$('again');
+let picked=null,deck=[],busy=false;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const wait=(f,t)=>setTimeout(f,reduced.matches?0:t);
+function deal(){
+ deck=cards.slice();
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[j],deck[i]]=[deck[i],deck[j]]}
+ buttons.forEach((b,i)=>{
+  const img=b.querySelector('img');img.src=deck[i][0];img.className=deck[i][3]==='逆位'?'reverse':'';b.disabled=false
+ });
+ requestAnimationFrame(()=>requestAnimationFrame(()=>fan.classList.remove('deal')))
+}
+function layout(){
+ const portrait=matchMedia('(max-aspect-ratio:4/5), (max-width:620px)').matches;
+ if(picked){
+ const height=document.querySelector('article').offsetHeight+(portrait?target.offsetHeight+76:50);
+ main.style.setProperty('--needed',height+'px');
+ main.style.minHeight=Math.max(innerHeight,height)+'px'
+ }
+ const box=main.getBoundingClientRect(),cols=portrait?5:10,rows=30/cols;
+ const w=Math.min(box.width/(portrait?4.9:8.9),box.height*.70/(portrait?7.5:4.65),205);
+ main.style.setProperty('--w',w+'px');
+ buttons.forEach((el,i)=>{
+ const n=i%cols-(cols-1)/2,row=Math.floor(i/cols),k=n/((cols-1)/2);
+ el.style.setProperty('--dx',(n*w*(portrait?.875:.825))+'px');
+ el.style.setProperty('--dy',((row-(rows-1)/2)*(portrait?1.08:1.28)+.23*k*k-.115)*w+'px');
+ el.style.setProperty('--r',k*7+'deg');el.style.setProperty('--lag',i*7+'ms')
+ });
+ if(!picked)return;
+ const r=target.getBoundingClientRect();
+ picked.style.setProperty('--tx',r.left+r.width/2-box.left-box.width/2+'px');
+ picked.style.setProperty('--ty',r.top+r.height/2-box.top-box.height*.52+'px');
+ picked.style.setProperty('--s',r.width/parseFloat(main.style.getPropertyValue('--w')))
+}
+function choose(i){
+ if(picked||busy)return;
+ fan.classList.remove('deal');picked=buttons[i];busy=true;
+ const [file,name,en,orientation,keywords,msg,action]=deck[i];
+ $('name').textContent=name;$('english').textContent=en;$('orientation').textContent=orientation;
+ $('themes').textContent=keywords;$('message').textContent=msg;$('action').textContent=action;
+ result.setAttribute('aria-hidden','false');buttons.forEach(b=>b.disabled=true);
+ main.classList.add('reading');layout();picked.classList.add('picked');
+ wait(()=>{busy=false;again.disabled=false;again.focus({preventScroll:true})},1250)
+}
+const buttons=cards.map((_,i)=>{
+ const b=document.createElement('button');b.className='card';b.setAttribute('aria-label','抽第'+(i+1)+'张牌');
+ b.innerHTML='<span class="inner"><span class="back"></span><span class="face"><img alt=""></span></span>';
+ b.onclick=()=>choose(i);fan.append(b);return b
+});
+again.onclick=()=>{
+ if(!picked||busy)return;
+ const fromKey=again.matches(':focus-visible');busy=true;again.disabled=true;result.setAttribute('aria-hidden','true');
+ fan.classList.add('deal');picked.classList.remove('picked');main.classList.remove('reading');picked=null;
+ main.style.minHeight='';window.scrollTo(0,0);layout();
+ wait(()=>{deal();busy=false;if(fromKey)buttons[0].focus()},820)
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')backToWood()});
+window.addEventListener('resize',layout);layout();if(document.documentElement.classList.contains('arriving')){window.addEventListener('message',function begin(e){if(e.source===parent&&e.data==='desk:enter'){window.removeEventListener('message',begin);setTimeout(deal,710)}})}else deal()
+</script><script>document.querySelector('.exit').onclick=e=>{e.preventDefault();backToWood()}</script></body></html>

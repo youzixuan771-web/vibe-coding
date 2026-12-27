@@ -1,0 +1,13 @@
+.arriving #coverStage,.arriving .prop:is(#music,#cards,#laptop){display:none}
+.arriving #viewer,.arriving #unit,.arriving header,.arriving footer,.arriving #deskReturn,.arriving .exit{opacity:0;transition:none}
+.arriving.entering #viewer{animation:unfold .62s .61s cubic-bezier(.24,.73,.2,1) both}
+@keyframes unfold{from{opacity:0;clip-path:inset(0 36% 0 45% round 4%)}to{opacity:1;clip-path:inset(0)}}
+.arriving.entering #unit{animation:light .32s .6s ease both}
+.arriving.entering #lcd{animation:illuminate .48s .74s ease-out both}
+@keyframes illuminate{from{filter:brightness(.28)}to{filter:brightness(1)}}
+.arriving.entering header,.arriving.entering footer,.arriving.entering #deskReturn,.arriving.entering .exit{animation:light .42s .73s ease both}
+@keyframes light{from{opacity:0}to{opacity:1}}
+.arriving #fan.deal .card{transform:translate(-50%,-50%) rotate(0deg) scale(1.02)}
+.arriving #fan{opacity:0;pointer-events:none}
+.arriving.entering #fan{animation:light .24s .59s ease both}
+.arriving #fan.deal .card{pointer-events:none}

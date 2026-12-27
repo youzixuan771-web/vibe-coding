@@ -1,0 +1,45 @@
+/* Only the rising plume stays on the desk. */
+#warmth{position:absolute;pointer-events:none;display:block;translate:-50% -100%;mix-blend-mode:screen}
+#condensation[hidden],#warmth[hidden]{display:none}
+#condensation{
+  position:fixed;inset:0;z-index:30;overflow:hidden;
+  touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;cursor:grab;
+}
+#condensation:active{cursor:grabbing}
+#paneMist{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#wipeCue{
+  position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);
+  color:#fffcf1;text-shadow:0 1px 5px #15191699,0 0 18px #17170d80;
+  font:500 clamp(16px,2.25vmin,21px)/1.6 "Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  letter-spacing:.17em;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .7s ease;
+}
+#condensation.prompt #wipeCue{opacity:1}
+#condensation.rubbing #wipeCue{opacity:0;transition-duration:.18s}
+#wipeCue svg{display:block;overflow:visible;width:142px;margin:0 auto 10px;filter:drop-shadow(0 1px 4px #13180d4f)}
+#wipeCue .trace{stroke-dasharray:100;animation:trace 3.25s ease-in-out infinite}
+#wipeCue .fingertip{offset-path:path('M15 48 Q55 13 86 30 T147 15');offset-anchor:0px 0px;animation:finger 3.25s ease-in-out infinite}
+@keyframes trace{
+  0%,10%{stroke-dashoffset:100;opacity:0}
+  18%{opacity:1}
+  70%{stroke-dashoffset:0;opacity:1}
+  92%,100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes finger{
+  0%,10%{offset-distance:0%;opacity:0}
+  18%{opacity:1}
+  70%{offset-distance:100%;opacity:1}
+  88%,100%{offset-distance:100%;opacity:0}
+}
+#wipeKeys{position:absolute;top:48%;left:50%;height:1px;width:1px;pointer-events:none;opacity:0;padding:0;border:none}
+.wipeKeys,.wipeTouch{display:none}
+@media(pointer:coarse){.wipeMouse{display:none}.wipeTouch{display:inline}}
+.keyboard .wipeMouse,.keyboard .wipeTouch{display:none}
+.keyboard .wipeKeys{display:inline}
+@media(prefers-reduced-motion:reduce){
+  #wipeCue{transition:none!important}
+  #wipeCue .trace,#wipeCue .fingertip{animation:none}
+  #wipeCue .fingertip{offset-distance:100%}
+}
+@supports not (offset-path:path('M0 0L1 1')){#wipeCue .fingertip{display:none}}
