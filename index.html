@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CATHERINE · 2026</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;overflow:hidden;background:#292727}
+img{display:block;width:100%;pointer-events:none}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#272625}
+</style><link rel="stylesheet" href="assets/mac.css?v=23"><link rel="stylesheet" href="assets/finder.css"><link rel="stylesheet" href="assets/desk.css?v=25"><link rel="stylesheet" href="assets/steam.css"><link rel="stylesheet" href="assets/visit.css?v=26"><link rel="stylesheet" href="assets/phone.css?v=25"></head><body>
+<section id="turnPhone" aria-label="横屏提示">
+ <svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+  <g class="phoneIcon"><rect x="25" y="11" width="34" height="62" rx="6"/><path d="M37 67h10M41 16h2"/></g>
+  <path d="M73 37Q71 12 47 6M22 74Q11 67 9 51" stroke-dasharray="1 5"/>
+ </svg>
+ <span>请横屏查看</span>
+ <small>如果画面没有转动，请关闭竖屏锁定</small>
+ <button type="button">继续竖屏浏览</button>
+</section>
+<script>
+const turnPhone=document.getElementById('turnPhone');
+turnPhone.querySelector('button').onclick=()=>turnPhone.hidden=true;
+</script>
+<main id="home"><section id="desk">
+<div id="matcha">
+ <div id="stains"></div>
+ <button type="button" id="stub" aria-label="打印这次来访的小票"><span>VISITOR  /  26</span><i></i>TAKE ME ↗</button>
+ <button type="button" id="tea" aria-label="长按唤醒雾气" title="长按唤醒雾气"></button><img src="assets/matcha.webp" alt=""><canvas id="warmth" aria-hidden="true"></canvas></div>
+<button id="mac" class="obj" aria-label="打开 Mac"><img src="assets/2.webp" alt=""><span aria-hidden="true" class="hit"></span></button><a id="cards" class="obj" href="tarot.html" aria-label="抽一张新年塔罗牌"><img src="assets/3.webp" alt=""></a>
+<a id="diary" class="obj" href="diary.html" aria-label="打开手账"><img alt="" src="assets/4.webp"></a>
+<a id="music" class="obj" href="music.html" aria-label="打开 iPod 音乐播放器"><img alt="" src="assets/5.webp"><span aria-hidden="true" class="hit"></span></a>
+ <button id="tug" aria-label="摇一摇挂件" title="摇一摇"></button>
+ </section></main>
+ <output id="hint" aria-live="polite"></output>
+ <dialog id="visitor" aria-label="桌上的小物">
+   <section id="mist" hidden><canvas id="drawFog" aria-label="在雾上写画"></canvas>
+    <div class="fogCue"><span>Draw on the glass</span>*笔迹将作为小票落款</div>
+    <div class="bar"><button id="clearFog">重新画</button><button data-done>回到桌面</button></div>
+   </section>
+   <section id="ticket" hidden>
+    <div class="printer"><canvas id="slip" width="680" height="1010" role="img" aria-label="来访纪念小票"></canvas></div>
+    <div class="bar"><button data-done>收好</button><a download="spidy-visit.png" id="take">保存小票 ↓</a></div>
+   </section>
+   <button id="putBack" autofocus aria-label="关闭" data-done>×</button>
+ </dialog>
+<section id="condensation" role="dialog" aria-label="擦开雾气，进入桌面" aria-modal="true" hidden>
+  <canvas id="paneMist" aria-hidden="true"></canvas>
+  <div id="wipeCue" aria-hidden="true">
+    <svg viewBox="0 0 164 64" fill="none">
+      <defs>
+        <linearGradient id="silk"><stop stop-color="#fff" stop-opacity=".03"/><stop offset=".65" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient>
+      </defs>
+      <path class="trace" d="M15 48 Q55 13 86 30 T147 15" stroke="url(#silk)" stroke-width="1.6" stroke-linecap="round" pathLength="100"/>
+      <g class="fingertip"><circle r="12" fill="#fff" opacity=".16"/><circle r="4" fill="#fff"/></g>
+    </svg>
+    <span class="wipeMouse">按住拖动，擦开雾气</span><span class="wipeTouch">轻轻滑动，擦开雾气</span>
+    <span class="wipeKeys">按空格键，擦开雾气</span>
+  </div>
+  <button type="button" id="wipeKeys" aria-label="擦开雾气并进入桌面，按空格或回车键"></button>
+</section>
+<section id="computer" hidden role="dialog" aria-label="Mac" aria-modal="true">
+<div id="stage" aria-hidden="true"><div id="machine">
+<div class="base"><div class="keys"></div></div>
+<div class="lid"><div class="shell"><img alt="" src="assets/2.webp"></div><div class="panel"></div></div>
+</div></div>
+<div id="display" hidden>
+<div id="desktop" hidden>
+<div id="tray">
+<button id="apple" aria-label="苹果菜单" aria-expanded="false"><svg width="16" height="19" viewBox="0 0 24 28" fill="currentColor"><path d="M12 7Q11 2 17 0Q18 5 12 7M21.8 10C16 13 18 19 23 20C17 32 16 24 11 26C8 27 7 28 3 22C-2 12 3 5 9 8Q12 9 15 8Q19 6 21.8 10"/></svg></button>
+<span style="flex:1"></span>
+<svg width="25" height="14" viewBox="0 0 25 14" fill="white"><rect x="1" y="1" width="20" height="12" rx="3" stroke="white" fill="none"/><rect x="3" y="3" width="15" height="8" rx="1.6"/><path d="M23 5q3 2 0 4"/></svg>
+<svg width="18" height="16" viewBox="0 0 20 16" fill="none" stroke="white" stroke-width="2.5"><path d="M1 4Q10 -2 19 4M4 8Q10 4 16 8M7 12Q10 10 13 12M9 15H11"/></svg>
+<button id="control" aria-label="控制中心"><svg width="18" height="18" viewBox="0 0 20 20" stroke="white" fill="none" stroke-width="1.6"><rect x="1" y="2" width="18" height="6" rx="3"/><rect x="1" y="12" width="18" height="6" rx="3"/><circle cx="5" cy="5" r="1"/><circle cx="15" cy="15" r="1"/></svg></button>
+<button id="today"><span id="shortdate"></span> <span id="now"></span></button>
+</div>
+<div id="appleMenu" class="popup" hidden><button data-open="Finder">访达</button><button data-open="Preview">查看桌面图片</button><hr><button id="shut">合上 Mac</button></div>
+<div id="controls" class="popup" hidden><label>显示器亮度<input type="range" id="light" min="35" max="100" value="100"></label><button id="showDesk">显示桌面</button></div>
+<button id="futureZip" data-open="Future" aria-label="2027.zip"><span class="typeSheet" aria-hidden="true">ZIP</span>2027.zip</button>
+<button id="secrets" data-open="Secret"><img alt="" src="assets/dock/Folder.png"><span>DO NOT OPEN</span></button>
+ <button id="myPhotos" data-open="Photos"><img alt="" src="assets/dock/Folder.png"><span>My 2026</span></button>
+<dialog id="quick" aria-label="快速查看">
+<div class="qbar"><button id="qClose" aria-label="关闭预览">×</button><button id="qSize" aria-label="切换全屏">⤢</button><b id="qName"></b><span id="qCount" aria-live="polite"></span></div>
+<div id="qView"><img id="qImage" alt=""><button id="qPrev" aria-label="上一张">‹</button><button id="qNext" aria-label="下一张">›</button></div>
+</dialog>
+<section id="pane" hidden>
+<div id="handle"><button aria-label="关闭窗口" id="red"></button><button aria-label="最小化" id="yellow"></button><button aria-label="切换窗口大小" id="green"></button><strong id="caption"></strong></div>
+<div id="inside"></div>
+</section>
+<nav id="dock" aria-label="程序坞"></nav>
+</div></div>
+<button id="leave" aria-label="合上 Mac，返回桌面" title="合上 Mac">×</button>
+</section>
+<script src="assets/records.js?v=22"></script><script src="assets/receipt.js"></script><script src="assets/visit.js?v=26"></script><script src="assets/steam.js"></script><script src="assets/mac.js"></script><script src="assets/system.js?v=27"></script><script src="assets/motion.js"></script></body></html>
